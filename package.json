@@ -1,0 +1,88 @@
+{
+  "name": "thoughtweave",
+  "productName": "ThoughtWeave",
+  "version": "1.0.0",
+  "description": "ThoughtWeave — 轻量、离线、值得信赖的桌面思维导图工作室",
+  "main": "src/main/main.js",
+  "author": "ThoughtWeave",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build:renderer": "node scripts/build.mjs",
+    "build:icons": "node scripts/make-icons.mjs",
+    "build": "npm run build:renderer && npm run build:icons",
+    "start": "npm run build && electron .",
+    "dev": "npm run build && electron .",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "pack": "npm run build && electron-builder --win --dir",
+    "dist": "npm run build && electron-builder --win"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@fontsource-variable/manrope": "^5.1.0",
+    "@fontsource-variable/newsreader": "^5.1.0",
+    "@xmldom/xmldom": "^0.8.10",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "^1.49.0",
+    "png-to-ico": "^2.1.8",
+    "sharp": "^0.33.5",
+    "fflate": "^0.8.2",
+    "lucide": "^0.468.0"
+  },
+  "build": {
+    "appId": "com.thoughtweave.app",
+    "productName": "ThoughtWeave",
+    "copyright": "Copyright © 2026 ThoughtWeave",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/renderer/**/*",
+      "src/main/**/*",
+      "src/preload/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "compression": "maximum",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "fileAssociations": [
+        {
+          "ext": "tww",
+          "name": "ThoughtWeave Map",
+          "description": "ThoughtWeave 思维导图",
+          "icon": "build/icon.ico"
+        }
+      ]
+    },
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ],
+    "npmRebuild": false,
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ThoughtWeave",
+      "artifactName": "ThoughtWeave-Setup-${version}.${ext}",
+      "uninstallDisplayName": "ThoughtWeave",
+      "differentialPackage": false
+    }
+  }
+}

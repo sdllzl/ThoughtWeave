@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+
+# build outputs
+dist/
+release/
+
+# test / temporary artifacts
+tests/e2e/artifacts/
+tests/e2e/*.png
+tests/e2e/probe*.mjs
+tests/e2e/*.log
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.tmp

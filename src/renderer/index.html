@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN" data-view="home">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ThoughtWeave</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="home-root" class="home-root"></div>
+      <div id="editor-root" class="editor-root hidden"></div>
+      <div id="popover-root"></div>
+      <div id="ctx-root"></div>
+      <div id="modal-root"></div>
+      <div id="toast-root" class="toast-root" aria-live="polite"></div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
