@@ -18,3 +18,6 @@ Thumbs.db
 .idea/
 .vscode/
 *.tmp
+
+# local agent memory / workspace metadata
+.workbuddy/
