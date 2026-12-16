@@ -253,7 +253,7 @@ export function editorShellHtml() {
         <span class="tb-sep"></span>
         <button class="tb-btn" id="btn-pin" type="button" data-action="toggle-pin" data-tip="窗口置顶">${ic('Pin')}</button>
         <button class="tb-btn" id="btn-mini" type="button" data-action="enter-mini" data-tip="精简置顶小窗">${ic('Shrink')}</button>
-        <button class="tb-btn" id="btn-inspector" type="button" data-action="toggle-inspector" data-tip="外观与画布">${ic('PanelRight')}</button>
+        <button class="tb-btn" id="btn-inspector" type="button" data-action="toggle-inspector" data-tip="外观与画布面板" aria-label="收起或展开外观与画布面板">${ic('PanelRight')}</button>
         <span class="tb-sep"></span>
         <button class="tb-btn tb-btn-wide" id="btn-export" type="button" data-action="open-export" data-tip="导出与分享 · Ctrl E">${ic('Download')}<span>导出</span></button>
         <div class="win-controls">

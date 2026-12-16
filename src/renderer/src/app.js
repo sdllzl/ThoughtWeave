@@ -835,6 +835,8 @@ function renderCanvas() {
 
 function renderInspector() {
   if (!els.inspector) return;
+  // The side panel is hidden purely by a root class, so both the topbar toggle and the panel's own close button collapse it.
+  if (els.editorRoot) els.editorRoot.classList.toggle('insp-closed', !state.inspector.open);
   if (!state.doc) {
     els.inspector.innerHTML = '';
     return;
@@ -863,7 +865,11 @@ function updateTopbarMeta() {
     els.btnPin.dataset.tip = state.pinSetting ? '取消窗口置顶' : '窗口置顶';
   }
   if (els.btnMini) els.btnMini.classList.toggle('active', state.mini);
-  if (els.btnInspector) els.btnInspector.classList.toggle('active', !!state.inspector.open && !state.mini);
+  if (els.btnInspector) {
+    els.btnInspector.classList.toggle('active', !!state.inspector.open && !state.mini);
+    els.btnInspector.dataset.tip = state.inspector.open ? '收起外观与画布面板' : '展开外观与画布面板';
+    els.btnInspector.setAttribute('aria-expanded', String(!!state.inspector.open));
+  }
   if (els.btnWinMax) {
     els.btnWinMax.innerHTML = state.maximized ? ic('Copy') : ic('Square');
     els.btnWinMax.title = state.maximized ? '还原' : '最大化';
@@ -965,6 +971,7 @@ async function loadPrefs() {
 }
 
 function persistInspectorPref() {
+  state.settings.inspector = !!state.inspector.open;
   api.settings.set({ inspector: !!state.inspector.open }).catch(() => {});
 }
 

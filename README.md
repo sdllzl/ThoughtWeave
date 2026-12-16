@@ -24,7 +24,7 @@ ThoughtWeave 是一款面向 Windows 的**离线思维导图工作室**：小巧
 - **数据安全优先**：每次编辑在约 0.2 秒内自动落盘；写入采用「临时文件 → fsync → 备份旧版 → 原子替换」，任何一步出错都不会破坏原文件。
 - **小窗置顶模式**：一键切换为 520×430 左右的置顶小窗，拖拽、键盘编辑、标记、搜索大多仍可用，适合一边看资料一边梳理思路。
 - **主流格式互通**：导入 / 导出 XMind、FreeMind、OPML、Markdown，导出 PNG / SVG；原生 `.tww` 为可读 JSON。
-- **布局与配色丰富但不堆砌**：10 种结构布局、12 套手调配色（7 亮色 + 5 暗色）、16 个可直接使用的中文模板。
+- **布局与配色丰富但不堆砌**：10 种结构布局、18 套手调配色（11 亮色 + 7 暗色，含克莱因蓝、多巴胺、液态铬、酸性机能等现代风格）、16 个可直接使用的中文模板。
 - **自由布局**：任意主题都可拖动，子树自动跟随；`Shift + 拖动` 改变父子关系；一键恢复自动排布。
 - **键盘顺手**：`Tab` 子主题、`Enter` 同级、`F2` 编辑、方向键选主题、`Ctrl+Z/Y`、`Ctrl+S`、`Ctrl+F`、`Ctrl+0` 等与主流导图软件习惯一致。
 
@@ -34,7 +34,8 @@ ThoughtWeave 是一款面向 Windows 的**离线思维导图工作室**：小巧
 
 ### 画布与主题
 - 10 种自动布局：经典导图、向右 / 向左逻辑、组织架构、向上组织、树形图、时间轴、鱼骨图、括号图、环状放射。
-- 12 套主题：宣纸墨韵、青花瓷、青瓷、北欧峡湾、沙丘暖阳、紫藤晨雾、素白、午夜极光、曜石鎏金、深海静谧、霓虹夜行、绯红剧院。编辑器外壳、面板与画布底色随主题整体切换。
+- 18 套主题：宣纸墨韵、青花瓷、青瓷、北欧峡湾、沙丘暖阳、紫藤晨雾、素白、克莱因蓝、多巴胺、液态铬、黄油拿铁、午夜极光、曜石鎏金、深海静谧、霓虹夜行、绯红剧院、酸性机能、石墨电光。编辑器外壳、面板与画布底色随主题整体切换。
+- 右侧「外观与画布」面板可通过面板右上角的关闭按钮或顶栏按钮随时收起，给画布让出完整空间；面板开关偏好会被记住。
 - 每个主题可单独调整：6 种形状（自动 / 圆角 / 胶囊 / 矩形 / 下划线 / 无框）、填充色、文字色、加粗、斜体、字号；可一键重置。
 - 连接线样式：默认 / 曲线 / 直线 / 折线；间距：紧凑 / 标准 / 舒展。
 - 节点级能力：多行文字（编辑时 `Shift+Enter`）、备注、超链接、16 种标记（优先级 1–5、进度 25/50/75/100%、星标、重点、疑问、灵感、已完成、风险、心动）、折叠 / 展开子主题。
@@ -138,18 +139,18 @@ ThoughtWeave 把「程序问题不应导致数据丢失」当作硬约束，主�
 
 ### 下载安装
 
-前往 [GitHub Releases](https://github.com/sdllzl/ThoughtWeave/releases/latest) 下载最新版本（当前为 `v1.0.0`）：
+前往 [GitHub Releases](https://github.com/sdllzl/ThoughtWeave/releases/latest) 下载最新版本（当前为 `v1.1.0`）：
 
 | 文件 | 大小 | 说明 |
 | --- | --- | --- |
-| [`ThoughtWeave-Setup-1.0.0.exe`](https://github.com/sdllzl/ThoughtWeave/releases/download/v1.0.0/ThoughtWeave-Setup-1.0.0.exe) | 约 104 MB | NSIS 安装包。可选择安装位置，创建开始菜单 / 桌面快捷方式，注册 `.tww` 文件关联；支持在「设置 → 应用」中正常卸载。 |
-| [`ThoughtWeave-1.0.0-win-x64.zip`](https://github.com/sdllzl/ThoughtWeave/releases/download/v1.0.0/ThoughtWeave-1.0.0-win-x64.zip) | 约 142 MB | 免安装压缩包，解压后运行 `ThoughtWeave.exe`。 |
+| [`ThoughtWeave-Setup-1.1.0.exe`](https://github.com/sdllzl/ThoughtWeave/releases/download/v1.1.0/ThoughtWeave-Setup-1.1.0.exe) | 约 104 MB | NSIS 安装包。可选择安装位置，创建开始菜单 / 桌面快捷方式，注册 `.tww` 文件关联；支持在「设置 → 应用」中正常卸载。 |
+| [`ThoughtWeave-1.1.0-win-x64.zip`](https://github.com/sdllzl/ThoughtWeave/releases/download/v1.1.0/ThoughtWeave-1.1.0-win-x64.zip) | 约 142 MB | 免安装压缩包，解压后运行 `ThoughtWeave.exe`。 |
 
-校验值见 Release 附件 [`SHA256SUMS-1.0.0.txt`](https://github.com/sdllzl/ThoughtWeave/releases/download/v1.0.0/SHA256SUMS-1.0.0.txt)：
+校验值见 Release 附件 [`SHA256SUMS-1.1.0.txt`](https://github.com/sdllzl/ThoughtWeave/releases/download/v1.1.0/SHA256SUMS-1.1.0.txt)：
 
 ```text
-4f0130c683154da496b3f4ce615eab02db9f58b4f1d3e541d82fb827573d2c83  ThoughtWeave-Setup-1.0.0.exe
-0daa502b52f7662a8bf4eba76590c72b381399f01367e16fdbd51c049faee820  ThoughtWeave-1.0.0-win-x64.zip
+920630885d4db3e2d93375332da4c4f2c703c74d72af304b00d775474113861f  ThoughtWeave-Setup-1.1.0.exe
+281095521a7787add9fb8e386dd98723fd5af75b8f1d8cddd8d609d45bdde34e  ThoughtWeave-1.1.0-win-x64.zip
 ```
 
 > 当前构建**未做商业代码签名**。部分 Windows 电脑首次运行可能弹出 SmartScreen「未知发布者」提示，选择「更多信息 → 仍要运行」即可。安装包不会修改系统级目录，默认按当前用户安装。
@@ -158,7 +159,7 @@ ThoughtWeave 把「程序问题不应导致数据丢失」当作硬约束，主�
 
 执行 `npm run dist` 后，`release/` 目录（不纳入版本控制）中会生成：
 
-- `ThoughtWeave-Setup-1.0.0.exe`：NSIS 安装包（约 104 MB）。
+- `ThoughtWeave-Setup-1.1.0.exe`：NSIS 安装包（约 104 MB）。
 - `win-unpacked/`：未打包目录，可直接运行其中的 `ThoughtWeave.exe`，也可压缩为免安装包。
 
 ### 从源码运行
@@ -183,7 +184,7 @@ npm run test:e2e       # Playwright 驱动真实 Electron 的端到端测试与�
 ### 打包
 
 ```bash
-npm run dist           # 生成 release/ThoughtWeave-Setup-1.0.0.exe 与 release/win-unpacked
+npm run dist           # 生成 release/ThoughtWeave-Setup-1.1.0.exe 与 release/win-unpacked
 npm run pack           # 仅生成未打包目录，便于快速验证
 ```
 
@@ -222,7 +223,7 @@ src/
       doc.js      文档模型、规范化、遍历、子树复制
       formats.js  XMind / FreeMind / OPML / Markdown 导入导出
       svg.js      独立 SVG 渲染与 PNG 栅格化
-      themes.js   12 套主题
+      themes.js   18 套主题
       templates.js 16 个模板
       catalog.js  布局与样式目录
       markers.js  16 种标记的 DOM / SVG 渲染

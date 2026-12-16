@@ -269,12 +269,43 @@ async function scenarioMain() {
   assert.equal(await page.locator('#search-bar.hidden').count(), 1);
   log('Ctrl+F search highlights matches and Esc closes the search bar');
 
+  // ---- inspector panel toggle ------------------------------------------------
+  const insp = page.locator('#inspector');
+  assert.equal(await insp.isVisible(), true);
+  const canvasOpenW = await page.locator('#canvas-wrap').evaluate((el) => el.clientWidth);
+  await page.locator('.insp-close').click();
+  await sleep(450);
+  assert.equal(await insp.isVisible(), false);
+  assert.equal(await page.locator('#editor-root.insp-closed').count(), 1);
+  assert.equal(await page.locator('#btn-inspector').evaluate((b) => b.classList.contains('active')), false);
+  const canvasClosedW = await page.locator('#canvas-wrap').evaluate((el) => el.clientWidth);
+  assert.ok(canvasClosedW > canvasOpenW + 150, `canvas should widen when the panel collapses (${canvasOpenW} -> ${canvasClosedW})`);
+  await waitFor(() => readFileJson(path.join(ud, 'settings.json')).inspector === false, { label: 'collapsed panel preference saved' });
+  await page.screenshot({ path: path.join(ART, '05b-inspector-closed.png') });
+  await page.locator('#btn-inspector').click();
+  await sleep(450);
+  assert.equal(await insp.isVisible(), true);
+  assert.equal(await page.locator('#editor-root.insp-closed').count(), 0);
+  await waitFor(() => readFileJson(path.join(ud, 'settings.json')).inspector === true, { label: 'expanded panel preference saved' });
+  log('Inspector collapses via its close button and the topbar toggle, widens the canvas and remembers the preference');
+
   // ---- layout & theme pickers -----------------------------------------------
   await page.locator('#btn-theme').click();
   await page.waitForSelector('.theme-picker');
   await sleep(250);
-  assert.equal(await page.locator('.theme-opt').count(), 12);
+  assert.equal(await page.locator('.theme-opt').count(), 18);
+  assert.equal(await page.locator('.theme-opt[data-id="klein"]').count(), 1);
+  assert.equal(await page.locator('.theme-opt[data-id="graphite"]').count(), 1);
   await page.screenshot({ path: path.join(ART, '06-theme-picker.png') });
+  await page.locator('.theme-opt[data-id="acid"]').scrollIntoViewIfNeeded();
+  await sleep(120);
+  await page.locator('.theme-opt[data-id="acid"]').click();
+  await waitFor(() => readSaved().theme === 'acid', { label: 'modern theme applied and saved' });
+  await sleep(400);
+  await page.screenshot({ path: path.join(ART, '06b-theme-acid.png') });
+  await page.locator('#btn-theme').click();
+  await page.waitForSelector('.theme-picker');
+  await sleep(200);
   await page.locator('.theme-opt[data-id="ink"]').click();
   await waitFor(() => readSaved().theme === 'ink', { label: 'theme change saved' });
   await page.locator('#btn-layout').click();
@@ -288,7 +319,7 @@ async function scenarioMain() {
   assert.equal(await page.locator('#theme-label').innerText(), '宣纸墨韵');
   await sleep(300);
   await page.screenshot({ path: path.join(ART, '08-tree-ink.png') });
-  log('12 themes and 10 layouts are offered by the pickers and applied to the file');
+  log('18 themes (including modern light and dark palettes) and 10 layouts are offered by the pickers and applied to the file');
 
   // ---- versions & history ----------------------------------------------------
   await page.locator('[data-action="insp-tab"][data-tab="canvas"]').click();

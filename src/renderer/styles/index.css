@@ -2000,6 +2000,9 @@ mark.hit {
   color: var(--ed-text);
   animation: slideInRight 0.24s var(--ease-out);
 }
+.editor-root.insp-closed .inspector {
+  display: none;
+}
 .insp-head {
   height: 48px;
   flex: none;
@@ -2973,7 +2976,7 @@ mark.hit {
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
   padding: 11px;
-  max-height: min(560px, calc(100vh - 132px));
+  max-height: min(610px, calc(100vh - 132px));
   overflow-y: auto;
 }
 .theme-opt {

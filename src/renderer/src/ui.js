@@ -5,19 +5,20 @@ let markSeq = 0;
 
 export function brandMark(size = 28) {
   const n = ++markSeq;
+  // Woven "W" mark: warm thread on the left, cool thread on the right, overlapping at the centre.
   return `<svg class="brand-mark-svg" width="${size}" height="${size}" viewBox="16 16 480 480" aria-hidden="true">
     <defs>
-      <linearGradient id="bm-bg-${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2C2620"/><stop offset="1" stop-color="#15120F"/></linearGradient>
-      <linearGradient id="bm-w-${n}" x1="96" y1="140" x2="416" y2="372" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFB067"/><stop offset="1" stop-color="#F25C3F"/></linearGradient>
-      <linearGradient id="bm-c-${n}" x1="416" y1="140" x2="96" y2="372" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8FD8FF"/><stop offset="1" stop-color="#38A89F"/></linearGradient>
+      <linearGradient id="bm-bg-${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#342A21"/><stop offset=".52" stop-color="#1E1915"/><stop offset="1" stop-color="#110E0C"/></linearGradient>
+      <radialGradient id="bm-glow-${n}" cx=".24" cy=".14" r=".85"><stop offset="0" stop-color="#FFD9A8" stop-opacity=".26"/><stop offset="1" stop-color="#FFD9A8" stop-opacity="0"/></radialGradient>
+      <linearGradient id="bm-warm-${n}" x1="100" y1="160" x2="262" y2="346" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFA664"/><stop offset=".55" stop-color="#FF7C4E"/><stop offset="1" stop-color="#EE5A3F"/></linearGradient>
+      <linearGradient id="bm-cool-${n}" x1="412" y1="160" x2="250" y2="346" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#93DCFF"/><stop offset=".55" stop-color="#55CBC3"/><stop offset="1" stop-color="#2FAFA6"/></linearGradient>
     </defs>
-    <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#bm-bg-${n})"/>
+    <rect x="16" y="16" width="480" height="480" rx="118" fill="url(#bm-bg-${n})"/>
+    <rect x="16" y="16" width="480" height="480" rx="118" fill="url(#bm-glow-${n})"/>
     <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M112 168 C 186 96, 224 100, 262 246 C 296 378, 332 408, 404 336" stroke="url(#bm-w-${n})" stroke-width="44"/>
-      <path d="M112 336 C 184 408, 222 402, 254 286" stroke="url(#bm-c-${n})" stroke-width="44"/>
-      <path d="M404 176 C 330 100, 294 104, 268 214" stroke="url(#bm-c-${n})" stroke-width="44"/>
+      <path d="M124 168 L190 342 L256 200" stroke="url(#bm-warm-${n})" stroke-width="48"/>
+      <path d="M388 168 L322 342 L256 200" stroke="url(#bm-cool-${n})" stroke-width="48"/>
     </g>
-    <circle cx="258" cy="258" r="27" fill="#F7F0E4"/><circle cx="258" cy="258" r="11" fill="#1C1917"/>
   </svg>`;
 }
 
