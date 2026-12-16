@@ -4,6 +4,8 @@
 
 ThoughtWeave 是一款面向 Windows 的**离线思维导图工作室**：小巧、迅捷、界面克制而精致，像一张被认真设计过的纸。所有导图只保存在你自己的电脑上，自动保存、原子写入、版本快照与崩溃恢复共同守住每一条想法。
 
+**下载**：[GitHub Releases · 最新版本](https://github.com/sdllzl/ThoughtWeave/releases/latest) — Windows 10/11 x64 · 安装包与免安装版
+
 ![ThoughtWeave 首页](docs/screenshots/home.png)
 
 | 编辑界面 | 暗色主题 · 组织架构 |
@@ -134,15 +136,30 @@ ThoughtWeave 把「程序问题不应导致数据丢失」当作硬约束，主�
 
 ## 安装与使用
 
-### 直接使用构建产物
+### 下载安装
 
-仓库的 `release/` 目录（由 `npm run dist` 生成，不纳入版本控制）中会有：
+前往 [GitHub Releases](https://github.com/sdllzl/ThoughtWeave/releases/latest) 下载最新版本（当前为 `v1.0.0`）：
 
-- `ThoughtWeave-Setup-1.0.0.exe`：NSIS 安装包（约 104 MB）。可选择安装位置，创建开始菜单 / 桌面快捷方式，注册 `.tww` 文件关联；支持在「设置 → 应用」中正常卸载。
-- `ThoughtWeave-1.0.0-win-x64.zip`：免安装压缩包（约 142 MB，解压后运行 `ThoughtWeave.exe`）。
-- `win-unpacked/`：未打包目录。
+| 文件 | 大小 | 说明 |
+| --- | --- | --- |
+| [`ThoughtWeave-Setup-1.0.0.exe`](https://github.com/sdllzl/ThoughtWeave/releases/download/v1.0.0/ThoughtWeave-Setup-1.0.0.exe) | 约 104 MB | NSIS 安装包。可选择安装位置，创建开始菜单 / 桌面快捷方式，注册 `.tww` 文件关联；支持在「设置 → 应用」中正常卸载。 |
+| [`ThoughtWeave-1.0.0-win-x64.zip`](https://github.com/sdllzl/ThoughtWeave/releases/download/v1.0.0/ThoughtWeave-1.0.0-win-x64.zip) | 约 142 MB | 免安装压缩包，解压后运行 `ThoughtWeave.exe`。 |
+
+校验值见 Release 附件 [`SHA256SUMS-1.0.0.txt`](https://github.com/sdllzl/ThoughtWeave/releases/download/v1.0.0/SHA256SUMS-1.0.0.txt)：
+
+```text
+4f0130c683154da496b3f4ce615eab02db9f58b4f1d3e541d82fb827573d2c83  ThoughtWeave-Setup-1.0.0.exe
+0daa502b52f7662a8bf4eba76590c72b381399f01367e16fdbd51c049faee820  ThoughtWeave-1.0.0-win-x64.zip
+```
 
 > 当前构建**未做商业代码签名**。部分 Windows 电脑首次运行可能弹出 SmartScreen「未知发布者」提示，选择「更多信息 → 仍要运行」即可。安装包不会修改系统级目录，默认按当前用户安装。
+
+### 本地构建产物
+
+执行 `npm run dist` 后，`release/` 目录（不纳入版本控制）中会生成：
+
+- `ThoughtWeave-Setup-1.0.0.exe`：NSIS 安装包（约 104 MB）。
+- `win-unpacked/`：未打包目录，可直接运行其中的 `ThoughtWeave.exe`，也可压缩为免安装包。
 
 ### 从源码运行
 
