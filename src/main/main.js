@@ -51,8 +51,19 @@ const FILES = {
 const DEFAULT_SETTINGS = {
   alwaysOnTop: false,
   inspector: true,
+  appearance: 'paper',
   bounds: null,
   maximized: false,
+};
+
+// Window backdrop matches the chosen home appearance so launching in a dark appearance doesn't flash light.
+const APPEARANCE_BACKDROPS = {
+  paper: '#F3EFE6',
+  frost: '#EDF1F7',
+  sage: '#EAF0EA',
+  lilac: '#F0EEF8',
+  midnight: '#15161A',
+  pine: '#0F1714',
 };
 
 // ---------------------------------------------------------------------------
@@ -546,7 +557,7 @@ function createWindow() {
     minHeight: 640,
     frame: false,
     show: false,
-    backgroundColor: '#F3EFE6',
+    backgroundColor: APPEARANCE_BACKDROPS[settings.appearance] || '#F3EFE6',
     title: 'ThoughtWeave',
     icon: path.join(app.getAppPath(), 'assets', 'icon.ico'),
     webPreferences: {

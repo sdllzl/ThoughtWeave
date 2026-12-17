@@ -1,6 +1,7 @@
 // ThoughtWeave renderer application controller.
 import { ic } from './icons.js';
 import { getTheme, THEMES } from './themes.js';
+import { getAppearance } from './appearances.js';
 import { LAYOUT_MAP, LAYOUTS } from './catalog.js';
 import { buildTemplate, TEMPLATES } from './templates.js';
 import { MARKERS, MARKER_MAP } from './markers.js';
@@ -41,6 +42,7 @@ const state = {
   vt: { zoom: 1, panX: 0, panY: 0 },
   inspector: { open: true, tab: 'node' },
   settings: { inspector: true },
+  appearance: 'paper',
   mini: false,
   pinned: false,
   pinSetting: false,
@@ -250,11 +252,12 @@ function renderPopover() {
   const root = $('#popover-root');
   if (!root) return;
   const pop = state.popover;
-  if (!pop || state.view !== 'editor' || !state.doc) {
+  const homePop = !!pop && pop.type === 'appearance' && state.view === 'home';
+  if (!pop || (!homePop && (state.view !== 'editor' || !state.doc))) {
     root.innerHTML = '';
     return;
   }
-  root.innerHTML = popoverView(state, selectionInfo());
+  root.innerHTML = popoverView(state, state.doc ? selectionInfo() : null);
   const popEl = root.firstElementChild;
   if (!popEl) return;
   const vw = window.innerWidth;
@@ -262,7 +265,14 @@ function renderPopover() {
   const rect = popEl.getBoundingClientRect();
   let left;
   let top;
-  if (pop.type === 'markers') {
+  let minTop = 52;
+  if (pop.type === 'appearance') {
+    const a = pop.anchor || { x: 120, y: vh - 30 };
+    left = a.x - rect.width / 2;
+    top = a.y - rect.height - 12;
+    if (top < 12) top = 12;
+    minTop = 12;
+  } else if (pop.type === 'markers') {
     const a = pop.anchor || { x: vw / 2, y: vh - 80 };
     left = a.x - rect.width / 2;
     top = a.y - rect.height - 14;
@@ -274,7 +284,7 @@ function renderPopover() {
     top = 58;
   }
   left = clamp(left, 12, Math.max(12, vw - rect.width - 12));
-  top = clamp(top, 52, Math.max(52, vh - rect.height - 12));
+  top = clamp(top, minTop, Math.max(minTop, vh - rect.height - 12));
   popEl.style.left = `${Math.round(left)}px`;
   popEl.style.top = `${Math.round(top)}px`;
 }
@@ -963,6 +973,7 @@ async function loadPrefs() {
     const res = await api.settings.get();
     if (res && res.ok && res.settings) {
       state.settings = res.settings;
+      state.appearance = getAppearance(res.settings.appearance).id;
       state.pinSetting = !!res.settings.alwaysOnTop;
       state.pinned = state.pinSetting;
       state.inspector.open = res.settings.inspector !== false && window.innerWidth >= 1080;
@@ -973,6 +984,21 @@ async function loadPrefs() {
 function persistInspectorPref() {
   state.settings.inspector = !!state.inspector.open;
   api.settings.set({ inspector: !!state.inspector.open }).catch(() => {});
+}
+
+// App-level appearance (home gallery / sidebar / overlays shown on the home screen).
+// Mind-map colours and the editor shell stay driven by the document theme (applyEditorChrome).
+function applyAppearance(id, opts = {}) {
+  const a = getAppearance(id);
+  state.appearance = a.id;
+  const root = document.documentElement;
+  root.dataset.appearance = a.id;
+  for (const [k, v] of Object.entries(a.vars)) root.style.setProperty(k, v);
+  if (state.view === 'home') applyOverlayTokens(a.overlay);
+  if (opts.persist) {
+    state.settings.appearance = a.id;
+    api.settings.set({ appearance: a.id }).catch(() => {});
+  }
 }
 
 function toggleInspector() {
@@ -1147,7 +1173,7 @@ async function goHome() {
     els.editorRoot.classList.remove('mini-mode');
     els.homeRoot.classList.remove('hidden');
     document.documentElement.dataset.view = 'home';
-    applyOverlayTokens(getTheme('ink'));
+    applyAppearance(state.appearance);
     document.documentElement.classList.remove('mini-mode-active');
     api.win.setTitle('ThoughtWeave').catch(() => {});
     state.home.tab = state.home.tab || 'templates';
@@ -2652,6 +2678,7 @@ function onKeyDown(e) {
   const inField = isEditableTarget(t);
   if (state.view === 'home') {
     if (inField) return;
+    if (e.key === 'Escape' && state.popover) { e.preventDefault(); closePopover(); return; }
     const mod = e.ctrlKey || e.metaKey;
     if (mod) {
       const k = e.key.toLowerCase();
@@ -2816,6 +2843,23 @@ async function onDocumentClick(e) {
     case 'open-shortcuts': openShortcutsModal(); break;
     case 'open-data-dir': api.app.openDataDir(); break;
     case 'refresh-recents': refreshRecents(); break;
+    case 'open-appearance': {
+      if (state.view !== 'home') break;
+      if (state.popover && state.popover.type === 'appearance') {
+        closePopover();
+        break;
+      }
+      const r = actionEl.getBoundingClientRect();
+      state.popover = { type: 'appearance', anchor: { x: r.left + r.width / 2, y: r.top } };
+      renderPopover();
+      break;
+    }
+    case 'set-appearance': {
+      if (state.view !== 'home') break;
+      applyAppearance(ds.id, { persist: true });
+      if (state.popover && state.popover.type === 'appearance') renderPopover();
+      break;
+    }
 
     // ---- editor chrome
     case 'go-home': goHome(); break;
@@ -2946,7 +2990,7 @@ function wireEvents() {
     }
     if (state.popover) {
       const inPop = e.target.closest && e.target.closest('#popover-root');
-      const trigger = e.target.closest && e.target.closest('[data-action="open-layouts"], [data-action="open-themes"], [data-action="open-markers"]');
+      const trigger = e.target.closest && e.target.closest('[data-action="open-layouts"], [data-action="open-themes"], [data-action="open-markers"], [data-action="open-appearance"]');
       if (!inPop && !trigger) closePopover();
     }
   }, true);
@@ -3052,7 +3096,7 @@ async function boot() {
   } catch {}
   document.documentElement.dataset.view = 'home';
   state.home.loading = true;
-  applyOverlayTokens(getTheme('ink'));
+  applyAppearance(state.appearance, { persist: false });
   renderHome();
   await refreshRecents();
 

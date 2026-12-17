@@ -574,10 +574,93 @@ async function scenarioCloseHandshake() {
   log('Window close handshake commits the inline edit and flushes it to the draft before exiting');
 }
 
+// ===========================================================================
+// Scenario D — home appearance themes (independent from mind-map themes)
+// ===========================================================================
+async function scenarioAppearance() {
+  console.log('\nScenario D · Home appearance themes and independence from mind-map themes');
+  const ud = fs.mkdtempSync(path.join(os.tmpdir(), 'tww-e2e-d-'));
+  const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+  const { app, page, errors } = await launch(ud);
+  await page.waitForSelector('.tpl-card');
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.appearance), 'paper');
+  assert.equal(await page.locator('[data-action="open-appearance"]').count(), 1);
+
+  await page.locator('[data-action="open-appearance"]').click();
+  await page.waitForSelector('.appearance-pop');
+  await sleep(320);
+  assert.equal(await page.locator('.ap-opt').count(), 6);
+  await page.screenshot({ path: path.join(ART, '17-appearance-picker.png') });
+
+  // live switch, popover stays open for quick comparison, preference persisted
+  await page.locator('.ap-opt[data-id="frost"]').click();
+  await waitFor(async () => (await page.evaluate(() => document.documentElement.dataset.appearance)) === 'frost', { label: 'frost applied' });
+  assert.equal(await page.locator('.appearance-pop').count(), 1);
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.home')).getPropertyValue('--home-bg').trim().toLowerCase()), '#edf1f7');
+  await waitFor(() => readJson(path.join(ud, 'settings.json')).appearance === 'frost', { label: 'frost persisted' });
+  await sleep(350);
+  await page.screenshot({ path: path.join(ART, '18-home-frost.png') });
+
+  await page.locator('.ap-opt[data-id="midnight"]').click();
+  await waitFor(async () => (await page.evaluate(() => document.documentElement.dataset.appearance)) === 'midnight', { label: 'midnight applied' });
+  await waitFor(() => readJson(path.join(ud, 'settings.json')).appearance === 'midnight', { label: 'midnight persisted' });
+  await sleep(400);
+  await page.screenshot({ path: path.join(ART, '19-home-midnight-popover.png') });
+  await page.keyboard.press('Escape');
+  await sleep(280);
+  assert.equal(await page.locator('.appearance-pop').count(), 0);
+
+  // overlays (shortcuts) opened on the home screen follow the home appearance
+  await page.locator('.side-link[data-action="open-shortcuts"]').click();
+  await page.waitForSelector('.shortcuts-modal');
+  await sleep(450);
+  assert.equal(await page.locator('#modal-root.mode-dark').count(), 1);
+  await page.screenshot({ path: path.join(ART, '20-shortcuts-on-midnight.png') });
+  await page.keyboard.press('Escape');
+  await sleep(280);
+
+  // opening a document keeps the editor on its own mind-map theme (project → fjord, light)
+  await page.locator('.tpl-card[data-id="project"]').click();
+  await page.waitForSelector('#editor-root:not(.hidden) .node');
+  await sleep(900);
+  const editor = await page.evaluate(() => ({
+    modeDark: document.getElementById('editor-root').classList.contains('mode-dark'),
+    edBg: getComputedStyle(document.getElementById('editor-root')).getPropertyValue('--ed-bg').trim().toLowerCase(),
+    themeLabel: document.getElementById('theme-label').textContent,
+    appearance: document.documentElement.dataset.appearance,
+  }));
+  assert.equal(editor.appearance, 'midnight', 'home appearance setting stays untouched in the editor');
+  assert.equal(editor.modeDark, false, 'editor chrome must follow the document theme (fjord), not the home appearance');
+  assert.equal(editor.edBg, '#edf2f8');
+  assert.equal(editor.themeLabel, '北欧峡湾');
+  await page.screenshot({ path: path.join(ART, '21-editor-keeps-doc-theme.png') });
+
+  // returning home restores the midnight appearance
+  await page.locator('[data-action="go-home"]').click();
+  await page.waitForSelector('.home');
+  await sleep(1000);
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.appearance), 'midnight');
+  assert.deepEqual(errors, [], errors.join('\n'));
+  app.removeAllListeners('close');
+  await app.close();
+
+  // relaunch: the appearance persists
+  const second = await launch(ud);
+  await second.page.waitForSelector('.tpl-card');
+  await sleep(600);
+  assert.equal(await second.page.evaluate(() => document.documentElement.dataset.appearance), 'midnight');
+  await second.page.screenshot({ path: path.join(ART, '22-home-midnight-relaunch.png') });
+  assert.deepEqual(second.errors, [], second.errors.join('\n'));
+  log('Six home appearances switch live, restyle home overlays, persist across restarts, and never override the editor document theme');
+  second.app.removeAllListeners('close');
+  await second.app.close();
+}
+
 async function main() {
   await scenarioMain();
   await scenarioRecovery();
   await scenarioCloseHandshake();
+  await scenarioAppearance();
   console.log('\nALL E2E CHECKS PASSED');
 }
 

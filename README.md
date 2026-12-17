@@ -16,6 +16,8 @@ ThoughtWeave 是一款面向 Windows 的**离线思维导图工作室**：小巧
 | --- | --- |
 | ![置顶小窗](docs/screenshots/mini.png) | ![快捷键](docs/screenshots/shortcuts.png) |
 
+![首页外观主题](docs/screenshots/appearances.png)
+
 ---
 
 ## 为什么是 ThoughtWeave
@@ -47,6 +49,12 @@ ThoughtWeave 是一款面向 Windows 的**离线思维导图工作室**：小巧
 空白画布、项目启动会、本周工作计划、产品路线图、团队组织架构、知识体系拆解、创意风暴、问题归因分析、SWOT 战略分析、读书笔记、会议纪要、方案对比决策、年度目标蓝图、季度 OKR 对齐、需求拆解工作坊、旅行计划。
 
 每个模板都是一份完整可用的导图；首页缩略图由真实布局引擎实时渲染，所见即所得。
+
+### 界面外观（首页）
+- 6 套界面外观：**宣纸暖白**（默认）、**霜瓷冷白**、**青瓷薄雾**、**雾紫暮色**（亮色）；**墨夜**、**松墨夜**（暗色）。
+- 入口在首页左下角「外观」：打开面板即可实时预览与切换，选择会写入设置并记住；启动窗口底色也会匹配所选外观，避免深色外观启动时闪白。
+- 首页上打开的弹窗（快捷键指南、恢复提示等）会跟随当前界面外观；进入编辑器后，窗口边框、面板与弹窗仍由当前导图的配色主题决定。
+- 界面外观与导图主题互不影响：切换外观不会改动任何导图的内容或主题，导图主题也不会改变首页外观。
 
 ### 窗口
 - 自绘无边框标题栏，含最小化 / 最大化 / 关闭与拖拽区域。
@@ -139,18 +147,18 @@ ThoughtWeave 把「程序问题不应导致数据丢失」当作硬约束，主�
 
 ### 下载安装
 
-前往 [GitHub Releases](https://github.com/sdllzl/ThoughtWeave/releases/latest) 下载最新版本（当前为 `v1.1.0`）：
+前往 [GitHub Releases](https://github.com/sdllzl/ThoughtWeave/releases/latest) 下载最新版本（当前为 `v1.2.0`）：
 
 | 文件 | 大小 | 说明 |
 | --- | --- | --- |
-| [`ThoughtWeave-Setup-1.1.0.exe`](https://github.com/sdllzl/ThoughtWeave/releases/download/v1.1.0/ThoughtWeave-Setup-1.1.0.exe) | 约 104 MB | NSIS 安装包。可选择安装位置，创建开始菜单 / 桌面快捷方式，注册 `.tww` 文件关联；支持在「设置 → 应用」中正常卸载。 |
-| [`ThoughtWeave-1.1.0-win-x64.zip`](https://github.com/sdllzl/ThoughtWeave/releases/download/v1.1.0/ThoughtWeave-1.1.0-win-x64.zip) | 约 142 MB | 免安装压缩包，解压后运行 `ThoughtWeave.exe`。 |
+| [`ThoughtWeave-Setup-1.2.0.exe`](https://github.com/sdllzl/ThoughtWeave/releases/download/v1.2.0/ThoughtWeave-Setup-1.2.0.exe) | 约 104 MB | NSIS 安装包。可选择安装位置，创建开始菜单 / 桌面快捷方式，注册 `.tww` 文件关联；支持在「设置 → 应用」中正常卸载。 |
+| [`ThoughtWeave-1.2.0-win-x64.zip`](https://github.com/sdllzl/ThoughtWeave/releases/download/v1.2.0/ThoughtWeave-1.2.0-win-x64.zip) | 约 142 MB | 免安装压缩包，解压后运行 `ThoughtWeave.exe`。 |
 
-校验值见 Release 附件 [`SHA256SUMS-1.1.0.txt`](https://github.com/sdllzl/ThoughtWeave/releases/download/v1.1.0/SHA256SUMS-1.1.0.txt)：
+校验值见 Release 附件 [`SHA256SUMS-1.2.0.txt`](https://github.com/sdllzl/ThoughtWeave/releases/download/v1.2.0/SHA256SUMS-1.2.0.txt)：
 
 ```text
-920630885d4db3e2d93375332da4c4f2c703c74d72af304b00d775474113861f  ThoughtWeave-Setup-1.1.0.exe
-281095521a7787add9fb8e386dd98723fd5af75b8f1d8cddd8d609d45bdde34e  ThoughtWeave-1.1.0-win-x64.zip
+2ddd099f78d62edbad454013fadd061e4463351fc4abdb2e5e0c7814d91c13d3  ThoughtWeave-Setup-1.2.0.exe
+ba33ffe2b01189207c6f11ec435b3688a94558469673b665561ac21ad5924d8a  ThoughtWeave-1.2.0-win-x64.zip
 ```
 
 > 当前构建**未做商业代码签名**。部分 Windows 电脑首次运行可能弹出 SmartScreen「未知发布者」提示，选择「更多信息 → 仍要运行」即可。安装包不会修改系统级目录，默认按当前用户安装。
@@ -159,7 +167,7 @@ ThoughtWeave 把「程序问题不应导致数据丢失」当作硬约束，主�
 
 执行 `npm run dist` 后，`release/` 目录（不纳入版本控制）中会生成：
 
-- `ThoughtWeave-Setup-1.1.0.exe`：NSIS 安装包（约 104 MB）。
+- `ThoughtWeave-Setup-1.2.0.exe`：NSIS 安装包（约 104 MB）。
 - `win-unpacked/`：未打包目录，可直接运行其中的 `ThoughtWeave.exe`，也可压缩为免安装包。
 
 ### 从源码运行
@@ -184,7 +192,7 @@ npm run test:e2e       # Playwright 驱动真实 Electron 的端到端测试与�
 ### 打包
 
 ```bash
-npm run dist           # 生成 release/ThoughtWeave-Setup-1.1.0.exe 与 release/win-unpacked
+npm run dist           # 生成 release/ThoughtWeave-Setup-1.2.0.exe 与 release/win-unpacked
 npm run pack           # 仅生成未打包目录，便于快速验证
 ```
 

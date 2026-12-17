@@ -45,9 +45,9 @@ export function heroArt() {
       <filter id="hero-shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#3b2a1a" flood-opacity="0.16"/></filter>
       <filter id="hero-shadow-sm" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#2a1c10" flood-opacity="0.24"/></filter>
     </defs>
-    <circle cx="356" cy="72" r="98" fill="#EADCC8" opacity=".62"/>
-    <circle cx="72" cy="212" r="62" fill="#DCE7E0" opacity=".68"/>
-    <circle cx="420" cy="210" r="34" fill="#F4D8CC" opacity=".7"/>
+    <circle class="ha-blob ha-blob-1" cx="356" cy="72" r="98" fill="#EADCC8" opacity=".62"/>
+    <circle class="ha-blob ha-blob-2" cx="72" cy="212" r="62" fill="#DCE7E0" opacity=".68"/>
+    <circle class="ha-blob ha-blob-3" cx="420" cy="210" r="34" fill="#F4D8CC" opacity=".7"/>
     <g transform="rotate(-4 230 128)">
       <rect x="40" y="42" width="366" height="176" rx="20" fill="#FFFCF6" stroke="#E9E0D2" filter="url(#hero-shadow)"/>
       <circle cx="64" cy="64" r="3.6" fill="#E0704A"/><circle cx="77" cy="64" r="3.6" fill="#EAB55E"/><circle cx="90" cy="64" r="3.6" fill="#6BBDB1"/>

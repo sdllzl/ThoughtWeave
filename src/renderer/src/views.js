@@ -1,6 +1,7 @@
 // Pure-ish HTML builders. They read state and return markup; state transitions live in app.js.
 import { ic, iconSvg } from './icons.js';
 import { THEMES, THEME_MAP, getTheme } from './themes.js';
+import { APPEARANCES, getAppearance } from './appearances.js';
 import { TEMPLATES, TEMPLATE_CATEGORIES } from './templates.js';
 import { LAYOUTS, LAYOUT_MAP, LINE_STYLES, SHAPES, DENSITIES } from './catalog.js';
 import { MARKERS, MARKER_GROUPS, markerHtml } from './markers.js';
@@ -77,6 +78,7 @@ function homeSidebar(state) {
       <div><strong>数据只属于你</strong><span>本地离线运行<br>自动保存 · 版本备份 · 崩溃恢复</span></div>
     </div>
     <div class="side-foot">
+      <button class="side-link" data-action="open-appearance" title="切换界面外观（当前：${getAppearance(state.appearance).name}）">${ic('Palette')}外观</button>
       <button class="side-link" data-action="open-shortcuts">${ic('Keyboard')}快捷键</button>
       <button class="side-link" data-action="open-data-dir">${ic('HardDrive')}数据目录</button>
     </div>
@@ -653,6 +655,38 @@ void LINE_SAMPLES;
 export function popoverView(state, info) {
   const pop = state.popover;
   if (!pop) return '';
+  if (pop.type === 'appearance') {
+    const cur = getAppearance(state.appearance).id;
+    const cards = APPEARANCES.map((a) => {
+      const s = a.swatch;
+      const active = cur === a.id;
+      return `<button type="button" class="ap-opt${active ? ' active' : ''}" data-action="set-appearance" data-id="${a.id}" aria-pressed="${active}">
+        <span class="ap-preview" style="background:${s.bg}">
+          <span class="ap-side" style="background:${s.side}">
+            <i class="ap-dot" style="background:${s.accent}"></i>
+            <i style="background:${s.ink};opacity:.26"></i>
+            <i style="background:${s.ink};opacity:.16"></i>
+            <i style="background:${s.ink};opacity:.16"></i>
+          </span>
+          <span class="ap-main">
+            <span class="ap-title" style="background:${s.ink};opacity:.8"></span>
+            <span class="ap-sub" style="background:${s.ink};opacity:.34"></span>
+            <span class="ap-row">
+              <b style="background:${s.surface};border-color:${withAlpha(s.ink, 0.16)}"><em style="background:${s.accent}"></em></b>
+              <b style="background:${s.surface};border-color:${withAlpha(s.ink, 0.16)}"><em style="background:${s.ink};opacity:.3"></em></b>
+            </span>
+          </span>
+          ${active ? `<span class="ap-check">${ic('Check')}</span>` : ''}
+        </span>
+        <span class="ap-meta"><b>${a.name}</b><small>${a.mode === 'dark' ? '暗色' : '亮色'} · ${a.mood}</small></span>
+      </button>`;
+    }).join('');
+    return `<div class="popover appearance-pop" role="dialog" aria-label="界面外观">
+      <div class="picker-head"><div><h3>界面外观</h3><p>${APPEARANCES.length} 套界面配色 · 只改变首页与界面外壳</p></div><button type="button" class="picker-close" data-action="close-popover" aria-label="关闭">${ic('X')}</button></div>
+      <div class="ap-grid">${cards}</div>
+      <div class="ap-foot">${ic('Info')}导图配色仍在编辑器的「配色主题」中切换，两者互不影响。</div>
+    </div>`;
+  }
   if (pop.type === 'layouts') {
     const cur = state.doc.layout;
     return `<div class="popover picker layout-picker" role="dialog" aria-label="选择布局">
